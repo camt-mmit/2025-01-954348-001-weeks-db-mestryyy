@@ -1,0 +1,401 @@
+:root {
+    font-family: sans-serif;
+    font-size: 16px;
+}
+
+html, body {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    row-gap: 24px;
+
+    &>#app-cmp-main-content {
+        flex: 1 0 auto;
+    }
+}
+
+.app-cl-number,
+input[type="number"] {
+    font-family: monospace;
+    text-align: right;
+}
+
+.app-cl-options-row {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: flex-start;
+    column-gap: 2ch;
+}
+
+table.app-cmp-data-list {
+    border-collapse: collapse;
+
+    width: 100%;
+}
+
+table.app-cmp-data-list,
+table.app-cmp-data-list > * > tr > :is(th, td) {
+    border: 1px solid black;
+}
+
+.app-cmp-form-detail {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 8px;
+    row-gap: 0.5em;
+
+    &>:is(label, .app-cl-label) {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        font-weight: bold;
+    }
+}
+
+.app-cmp-form-actions {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-around;
+    column-gap: 8px;
+
+    margin-top: 1em;
+}
+
+.app-cmp-search-form {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+
+    margin-bottom: 1em;
+
+    &>.app-cmp-form-detail {
+        flex: 1 0 auto;
+    }
+
+    &>.app-cmp-form-actions {
+        margin: 0px;
+        padding: 0px;
+        align-items: center;
+    }
+}
+
+dl.app-cmp-data-detail {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    row-gap: 0.5em;
+}
+
+dl.app-cmp-data-detail > dt {
+    display: flex;
+    flex-direction: row;
+
+    font-weight: bold;
+}
+
+dl.app-cmp-data-detail > dt:not(:empty)::after {
+    content: "::";
+    padding-left: 1ch;
+    padding-right: 1ch;
+
+    margin-left: auto;
+}
+
+#app-cmp-main-header,
+#app-cmp-main-footer {
+    text-align: center;
+}
+
+#app-cmp-main-content {
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+/* Additional */
+.app-cmp-links {
+    margin: 0px;
+    padding: 0px;
+    list-style: none;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: stretch;
+    column-gap: 8px;
+
+    color: blue;
+    font-weight: bold;
+
+    &>* {
+        margin: 0px;
+        padding: 0px;
+        box-sizing: border-box;
+
+        border: 1px solid currentColor;
+        border-radius: 4px;
+    }
+
+    a {
+        display: block;
+        box-sizing: border-box;
+
+        padding: 0.5em 1ch 0.5em 1ch;
+        text-decoration: none;
+        color: inherit;
+
+        &:hover {
+            background-color: rgba(128, 128, 128, 0.75);
+        }
+    }
+}
+
+.type-radio {
+    margin-bottom: 1em;
+    display: flex;
+    font-size: 20px;
+
+    label {
+        margin: 0 20px;
+        font-weight: 600;
+        color: #000000;
+        cursor: pointer;
+    }
+}
+
+main form {
+    width: 100%;
+    height: auto;
+}
+
+.mul-tab {
+    label {
+        cursor: text;
+        select {
+            width: 5em;
+            text-align: left;
+            height: auto;
+            font-size: 20px;
+            font-weight: 600;
+            padding: 2.5px 0;
+            cursor: pointer;
+            background-color: #ffffff;
+            color: #821e3b;
+            border: 2px solid #821e3b;
+            margin-left: 10px;
+            border-radius: 5px;
+        }
+    }
+}
+
+table.mul-tab {
+    border-collapse: collapse;
+    margin-top: 20px;
+    max-width: 50rem;
+
+    caption {
+        color: #351bc9;
+    }
+
+    th {
+        color: #000000;
+        background-color: #ffffff;
+    }
+
+    th,
+    td {
+        padding: 1px 6px;
+        text-align: center;
+        border: 1px solid #1b1b1b;
+        font-size: 15px;
+    }
+}
+
+table.mul-tab2 {
+    border-collapse: collapse;
+    margin-top: 20px;
+    width: 100%; /* ✅ เปลี่ยนจาก max-width เป็น width เต็ม */
+    max-width: 600px; /* ✅ ตั้งค่านี้เพื่อไม่ให้กว้างเกิน */
+    margin-left: auto; /* ✅ จัดกึ่งกลาง */
+    margin-right: auto; /* ✅ จัดกึ่งกลาง */
+}
+
+table.mul-tab2 caption {
+    color: #351bc9;
+}
+
+table.mul-tab2 th {
+    color: #000000;
+    background-color: #ffffff;
+}
+
+table.mul-tab2 th,
+table.mul-tab2 td {
+    padding: 1px 6px;
+    text-align: left;
+    border: 1px solid #1b1b1b;
+    font-size: 15px;
+}
+
+
+dl.app-cmp-data-detail dt {
+    font-weight: 600;
+    font-size: 30px;
+}
+
+.final-num {
+    color: #d36ea6;
+    &::after {
+        color: #fff5ea;
+    }
+}
+
+.-cl-result {
+    display: inline-block;
+    width: 14ch;
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.vat {
+    margin-top: 15px 0 0 0;
+}
+
+.pay-prc {
+    display: flex;
+    justify-content: center;
+}
+
+input[type="checkbox"], input[type="radio"] {
+    cursor: pointer;
+    width: 20px;
+    height: 20px;
+    accent-color: #821e3b;
+}
+
+.final-value {
+    text-decoration: double underline;
+}
+
+.pay-cal {
+    width: 100%;
+    text-align: start;
+    font-style: italic;
+    font-size: 30px;
+    margin: 0 0;
+    font-weight: 600;
+}
+
+b.search {
+    color: #000000;
+    margin-right: 15px;
+}
+
+label.app-inp-search-term {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.app-cat-name {
+    color: #585555;
+    font-style: italic;
+}
+
+a.cat-link {
+    text-align: center;
+    color: #2600ff;
+    background-color: #aaaaaa;
+    text-decoration: none;
+    border: 1px solid #2600ff;
+    border-radius: auto;
+    padding: auto;
+    &:hover {
+        color: #2600ff;
+        background-color: #807e7e;
+    }
+}
+
+a.cat-list {
+    font-size: large;
+    font-weight: bold;
+    text-align: center;
+    color: #e2a74e;
+    text-decoration: none;
+    border-radius: auto;
+    padding: auto;
+    &:hover {
+        color: #2600ff;
+    }
+}
+
+.app-cmp-search-form-fixed {
+    display: flex;
+    flex-direction: column;
+    row-gap: 0.75em;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group-row {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    column-gap: 0.5em; 
+}
+
+.form-actions-inline {
+    display: flex;
+    flex-direction: row;
+    gap: 0.25em; 
+    align-items: flex-end;
+}
+
+.product-search-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75em;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-row {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+}
+
+.search-label {
+    width: 80px;
+    font-weight: bold;
+}
+
+.form-actions-inline {
+    display: flex;
+    gap: 0.5em;
+    align-items: center;
+}
+
+.product-search-form {
+    width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+}
+
+
